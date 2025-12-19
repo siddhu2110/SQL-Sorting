@@ -1,0 +1,601 @@
+8 rows in set (0.0016 sec)
+ MySQL  localhost:33060+ ssl  SQL > use school_management;
+Default schema set to `school_management`.
+Fetching global names, object names from `school_management` for auto-completion... Press ^C to stop.
+ MySQL  localhost:33060+ ssl  school_management  SQL > show tables;
++-----------------------------+
+| Tables_in_school_management |
++-----------------------------+
+| employee                    |
+| marks                       |
+| students_record             |
++-----------------------------+
+3 rows in set (0.0037 sec)
+ MySQL  localhost:33060+ ssl  school_management  SQL > desc employee;
++----------+-------------+------+-----+---------+----------------+
+| Field    | Type        | Null | Key | Default | Extra          |
++----------+-------------+------+-----+---------+----------------+
+| emp_id   | int         | NO   | PRI | NULL    | auto_increment |
+| emp_name | varchar(20) | NO   |     | NULL    |                |
+| email    | varchar(25) | YES  | UNI | NULL    |                |
+| salary   | bigint      | YES  |     | NULL    |                |
+| age      | bigint      | NO   |     | NULL    |                |
++----------+-------------+------+-----+---------+----------------+
+5 rows in set (0.0043 sec)
+ MySQL  localhost:33060+ ssl  school_management  SQL > select * from employee;
++--------+----------+------------------+--------+-----+
+| emp_id | emp_name | email            | salary | age |
++--------+----------+------------------+--------+-----+
+|      1 | Sidd     | sidd@gmail.com   |  60000 |  25 |
+|      2 | Saketh   | saketh@gmail.com |  50000 |  25 |
+|      4 | Saket    | saket@gmail.com  |  40000 |  25 |
+|      5 | Saket    | sake@gmail.com   |  80000 |  25 |
++--------+----------+------------------+--------+-----+
+4 rows in set (0.0319 sec)
+ MySQL  localhost:33060+ ssl  school_management  SQL > select * from employee where emp_id like "Sa";
+Empty set (0.0012 sec)
+ MySQL  localhost:33060+ ssl  school_management  SQL > select * from employee where emp_name like "Sa";
+Empty set (0.0012 sec)
+ MySQL  localhost:33060+ ssl  school_management  SQL > select * from employee where emp_name like "%S";
+Empty set (0.0013 sec)
+ MySQL  localhost:33060+ ssl  school_management  SQL > select * from employee where emp_name like "%s";
+Empty set (0.0011 sec)
+ MySQL  localhost:33060+ ssl  school_management  SQL > select * from employee where emp_name like "%s_";
+Empty set (0.0011 sec)
+ MySQL  localhost:33060+ ssl  school_management  SQL > select * from employee where emp_name like "%S_";
+Empty set (0.0012 sec)
+ MySQL  localhost:33060+ ssl  school_management  SQL > select * from employee where emp_name like "%S";
+Empty set (0.0017 sec)
+ MySQL  localhost:33060+ ssl  school_management  SQL > select * from employee where emp_name like "%S_";
+Empty set (0.0013 sec)
+ MySQL  localhost:33060+ ssl  school_management  SQL > select * from employee where emp_name like "%S_____";
++--------+----------+------------------+--------+-----+
+| emp_id | emp_name | email            | salary | age |
++--------+----------+------------------+--------+-----+
+|      2 | Saketh   | saketh@gmail.com |  50000 |  25 |
++--------+----------+------------------+--------+-----+
+1 row in set (0.0016 sec)
+ MySQL  localhost:33060+ ssl  school_management  SQL > select * from employee where emp_name like "%S_________";
+Empty set (0.0012 sec)
+ MySQL  localhost:33060+ ssl  school_management  SQL > select * from employee where emp_name like "%S___";
++--------+----------+----------------+--------+-----+
+| emp_id | emp_name | email          | salary | age |
++--------+----------+----------------+--------+-----+
+|      1 | Sidd     | sidd@gmail.com |  60000 |  25 |
++--------+----------+----------------+--------+-----+
+1 row in set (0.0012 sec)
+ MySQL  localhost:33060+ ssl  school_management  SQL > select * from employee where emp_name like "%S____";
++--------+----------+-----------------+--------+-----+
+| emp_id | emp_name | email           | salary | age |
++--------+----------+-----------------+--------+-----+
+|      4 | Saket    | saket@gmail.com |  40000 |  25 |
+|      5 | Saket    | sake@gmail.com  |  80000 |  25 |
++--------+----------+-----------------+--------+-----+
+2 rows in set (0.0012 sec)
+ MySQL  localhost:33060+ ssl  school_management  SQL > select * from employee where emp_name like "%d%";
++--------+----------+----------------+--------+-----+
+| emp_id | emp_name | email          | salary | age |
++--------+----------+----------------+--------+-----+
+|      1 | Sidd     | sidd@gmail.com |  60000 |  25 |
++--------+----------+----------------+--------+-----+
+1 row in set (0.0013 sec)
+ MySQL  localhost:33060+ ssl  school_management  SQL > select * from employee order by salary desc;
++--------+----------+------------------+--------+-----+
+| emp_id | emp_name | email            | salary | age |
++--------+----------+------------------+--------+-----+
+|      5 | Saket    | sake@gmail.com   |  80000 |  25 |
+|      1 | Sidd     | sidd@gmail.com   |  60000 |  25 |
+|      2 | Saketh   | saketh@gmail.com |  50000 |  25 |
+|      4 | Saket    | saket@gmail.com  |  40000 |  25 |
++--------+----------+------------------+--------+-----+
+4 rows in set (0.0016 sec)
+ MySQL  localhost:33060+ ssl  school_management  SQL > select * from employee order by salary asc;
++--------+----------+------------------+--------+-----+
+| emp_id | emp_name | email            | salary | age |
++--------+----------+------------------+--------+-----+
+|      4 | Saket    | saket@gmail.com  |  40000 |  25 |
+|      2 | Saketh   | saketh@gmail.com |  50000 |  25 |
+|      1 | Sidd     | sidd@gmail.com   |  60000 |  25 |
+|      5 | Saket    | sake@gmail.com   |  80000 |  25 |
++--------+----------+------------------+--------+-----+
+4 rows in set (0.0016 sec)
+ MySQL  localhost:33060+ ssl  school_management  SQL > select * from employee order by emp_name asc;
++--------+----------+------------------+--------+-----+
+| emp_id | emp_name | email            | salary | age |
++--------+----------+------------------+--------+-----+
+|      4 | Saket    | saket@gmail.com  |  40000 |  25 |
+|      5 | Saket    | sake@gmail.com   |  80000 |  25 |
+|      2 | Saketh   | saketh@gmail.com |  50000 |  25 |
+|      1 | Sidd     | sidd@gmail.com   |  60000 |  25 |
++--------+----------+------------------+--------+-----+
+4 rows in set (0.0204 sec)
+ MySQL  localhost:33060+ ssl  school_management  SQL > select * from employee order by emp_name desc;
++--------+----------+------------------+--------+-----+
+| emp_id | emp_name | email            | salary | age |
++--------+----------+------------------+--------+-----+
+|      1 | Sidd     | sidd@gmail.com   |  60000 |  25 |
+|      2 | Saketh   | saketh@gmail.com |  50000 |  25 |
+|      4 | Saket    | saket@gmail.com  |  40000 |  25 |
+|      5 | Saket    | sake@gmail.com   |  80000 |  25 |
++--------+----------+------------------+--------+-----+
+4 rows in set (0.0014 sec)
+ MySQL  localhost:33060+ ssl  school_management  SQL > select * from employee order by email desc;
++--------+----------+------------------+--------+-----+
+| emp_id | emp_name | email            | salary | age |
++--------+----------+------------------+--------+-----+
+|      1 | Sidd     | sidd@gmail.com   |  60000 |  25 |
+|      2 | Saketh   | saketh@gmail.com |  50000 |  25 |
+|      4 | Saket    | saket@gmail.com  |  40000 |  25 |
+|      5 | Saket    | sake@gmail.com   |  80000 |  25 |
++--------+----------+------------------+--------+-----+
+4 rows in set (0.0013 sec)
+ MySQL  localhost:33060+ ssl  school_management  SQL > select * from employee order by email asc;
++--------+----------+------------------+--------+-----+
+| emp_id | emp_name | email            | salary | age |
++--------+----------+------------------+--------+-----+
+|      5 | Saket    | sake@gmail.com   |  80000 |  25 |
+|      4 | Saket    | saket@gmail.com  |  40000 |  25 |
+|      2 | Saketh   | saketh@gmail.com |  50000 |  25 |
+|      1 | Sidd     | sidd@gmail.com   |  60000 |  25 |
++--------+----------+------------------+--------+-----+
+4 rows in set (0.0014 sec)
+ MySQL  localhost:33060+ ssl  school_management  SQL > select * from employee order by salary desc limit 3;
++--------+----------+------------------+--------+-----+
+| emp_id | emp_name | email            | salary | age |
++--------+----------+------------------+--------+-----+
+|      5 | Saket    | sake@gmail.com   |  80000 |  25 |
+|      1 | Sidd     | sidd@gmail.com   |  60000 |  25 |
+|      2 | Saketh   | saketh@gmail.com |  50000 |  25 |
++--------+----------+------------------+--------+-----+
+3 rows in set (0.0020 sec)
+ MySQL  localhost:33060+ ssl  school_management  SQL > select * from employee order by salary desc limit 13;
++--------+----------+------------------+--------+-----+
+| emp_id | emp_name | email            | salary | age |
++--------+----------+------------------+--------+-----+
+|      5 | Saket    | sake@gmail.com   |  80000 |  25 |
+|      1 | Sidd     | sidd@gmail.com   |  60000 |  25 |
+|      2 | Saketh   | saketh@gmail.com |  50000 |  25 |
+|      4 | Saket    | saket@gmail.com  |  40000 |  25 |
++--------+----------+------------------+--------+-----+
+4 rows in set (0.0012 sec)
+ MySQL  localhost:33060+ ssl  school_management  SQL > select * from employee order by salary desc limit 1;
++--------+----------+----------------+--------+-----+
+| emp_id | emp_name | email          | salary | age |
++--------+----------+----------------+--------+-----+
+|      5 | Saket    | sake@gmail.com |  80000 |  25 |
++--------+----------+----------------+--------+-----+
+1 row in set (0.0011 sec)
+ MySQL  localhost:33060+ ssl  school_management  SQL > select * from employee order by salary desc limit 1 offset 1;
++--------+----------+----------------+--------+-----+
+| emp_id | emp_name | email          | salary | age |
++--------+----------+----------------+--------+-----+
+|      1 | Sidd     | sidd@gmail.com |  60000 |  25 |
++--------+----------+----------------+--------+-----+
+1 row in set (0.0019 sec)
+ MySQL  localhost:33060+ ssl  school_management  SQL > select salary count(*)as freq from employee group by salary;
+ERROR: 1064: You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'count(*)as freq from employee group by salary' at line 1
+ MySQL  localhost:33060+ ssl  school_management  SQL > select salary,count(*)as freq from employee group by salary;
++--------+------+
+| salary | freq |
++--------+------+
+|  60000 |    1 |
+|  50000 |    1 |
+|  40000 |    1 |
+|  80000 |    1 |
++--------+------+
+4 rows in set (0.0017 sec)
+ MySQL  localhost:33060+ ssl  school_management  SQL > select salary,count(*)as freq from employee group by salary having freq < 1 ;
+Empty set (0.0018 sec)
+ MySQL  localhost:33060+ ssl  school_management  SQL > select salary,count(*)as freq from employee group by salary having freq = 1 ;
++--------+------+
+| salary | freq |
++--------+------+
+|  60000 |    1 |
+|  50000 |    1 |
+|  40000 |    1 |
+|  80000 |    1 |
++--------+------+
+4 rows in set (0.0014 sec)
+
+
+
+
+
+
+ MySQL  localhost:33060+ ssl  SQL > show databases;
++-------------------------+
+| Database                |
++-------------------------+
+| information_schema      |
+| institution             |
+| mysql                   |
+| performance_schema      |
+| sadabadschoolmanagement |
+| school_management       |
+| siddhudb                |
+| sys                     |
+| transaction             |
++-------------------------+
+9 rows in set (0.0019 sec)
+ MySQL  localhost:33060+ ssl  SQL > use school_management;
+Default schema set to `school_management`.
+Fetching global names, object names from `school_management` for auto-completion... Press ^C to stop.
+ MySQL  localhost:33060+ ssl  school_management  SQL > show tables;
++-----------------------------+
+| Tables_in_school_management |
++-----------------------------+
+| employee                    |
+| marks                       |
+| students                    |
++-----------------------------+
+3 rows in set (0.0018 sec)
+ MySQL  localhost:33060+ ssl  school_management  SQL > desc employee;
++------------+---------------+------+-----+---------+-------+
+| Field      | Type          | Null | Key | Default | Extra |
++------------+---------------+------+-----+---------+-------+
+| emp_id     | int           | NO   | PRI | NULL    |       |
+| emp_name   | varchar(50)   | YES  |     | NULL    |       |
+| department | varchar(50)   | YES  |     | NULL    |       |
+| job_title  | varchar(30)   | YES  |     | NULL    |       |
+| salary     | decimal(10,2) | YES  |     | NULL    |       |
+| age        | int           | YES  |     | NULL    |       |
+| gender     | varchar(10)   | YES  |     | NULL    |       |
+| hire_date  | date          | YES  |     | NULL    |       |
+| email      | varchar(100)  | YES  |     | NULL    |       |
+| city       | varchar(30)   | YES  |     | NULL    |       |
++------------+---------------+------+-----+---------+-------+
+10 rows in set (0.0048 sec)
+ MySQL  localhost:33060+ ssl  school_management  SQL > select * from employee;
++--------+----------------+------------+--------------------+----------+-----+--------+------------+--------------------+-----------+
+| emp_id | emp_name       | department | job_title          | salary   | age | gender | hire_date  | email              | city      |
++--------+----------------+------------+--------------------+----------+-----+--------+------------+--------------------+-----------+
+|      1 | Amit Sharma    | IT         | Software Engineer  | 60000.00 |  25 | Male   | 2021-06-15 | amit@company.com   | Delhi     |
+|      2 | Neha Verma     | HR         | HR Executive       | 45000.00 |  28 | Female | 2020-03-10 | neha@company.com   | Mumbai    |
+|      3 | Rahul Singh    | Finance    | Accountant         | 50000.00 |  30 | Male   | 2019-01-20 | rahul@company.com  | Pune      |
+|      4 | Priya Patel    | IT         | Backend Developer  | 70000.00 |  27 | Female | 2022-09-05 | priya@company.com  | Ahmedabad |
+|      5 | Suresh Kumar   | Sales      | Manager            | 65000.00 |  35 | Male   | 2018-11-12 | suresh@company.com | Chennai   |
+|      6 | Anjali Mehta   | Marketing  | Marketing Lead     | 58000.00 |  29 | Female | 2021-07-18 | anjali@company.com | Banglore  |
+|      7 | Vikas Jain     | IT         | Frontend Developer | 55000.00 |  26 | Male   | 2023-02-01 | vikas@company.com  | Jaipur    |
+|      8 | Kavita Rao     | Finance    | Financial Analyst  | 62000.00 |  32 | Female | 2019-08-25 | kavita@company.com | Hyderabad |
+|      9 | Rohit Malhotra | Operations | Operations Manager | 68000.00 |  38 | Male   | 2017-05-30 | rohit@company.com  | Gurgaon   |
+|     10 | Sneha Iyer     | HR         | Recruiter          | 48000.00 |  24 | Female | 2023-01-10 | sneha@company.com  | Kochi     |
++--------+----------------+------------+--------------------+----------+-----+--------+------------+--------------------+-----------+
+10 rows in set (0.0069 sec)
+ MySQL  localhost:33060+ ssl  school_management  SQL > select distinct(department) from employee;
++------------+
+| department |
++------------+
+| IT         |
+| HR         |
+| Finance    |
+| Sales      |
+| Marketing  |
+| Operations |
++------------+
+6 rows in set (0.0013 sec)
+ MySQL  localhost:33060+ ssl  school_management  SQL > select distinct(gender) from employee;
++--------+
+| gender |
++--------+
+| Male   |
+| Female |
++--------+
+2 rows in set (0.0013 sec)
+ MySQL  localhost:33060+ ssl  school_management  SQL > select * from employee where salary between 54000 and 90000;
++--------+----------------+------------+--------------------+----------+-----+--------+------------+--------------------+-----------+
+| emp_id | emp_name       | department | job_title          | salary   | age | gender | hire_date  | email              | city      |
++--------+----------------+------------+--------------------+----------+-----+--------+------------+--------------------+-----------+
+|      1 | Amit Sharma    | IT         | Software Engineer  | 60000.00 |  25 | Male   | 2021-06-15 | amit@company.com   | Delhi     |
+|      4 | Priya Patel    | IT         | Backend Developer  | 70000.00 |  27 | Female | 2022-09-05 | priya@company.com  | Ahmedabad |
+|      5 | Suresh Kumar   | Sales      | Manager            | 65000.00 |  35 | Male   | 2018-11-12 | suresh@company.com | Chennai   |
+|      6 | Anjali Mehta   | Marketing  | Marketing Lead     | 58000.00 |  29 | Female | 2021-07-18 | anjali@company.com | Banglore  |
+|      7 | Vikas Jain     | IT         | Frontend Developer | 55000.00 |  26 | Male   | 2023-02-01 | vikas@company.com  | Jaipur    |
+|      8 | Kavita Rao     | Finance    | Financial Analyst  | 62000.00 |  32 | Female | 2019-08-25 | kavita@company.com | Hyderabad |
+|      9 | Rohit Malhotra | Operations | Operations Manager | 68000.00 |  38 | Male   | 2017-05-30 | rohit@company.com  | Gurgaon   |
++--------+----------------+------------+--------------------+----------+-----+--------+------------+--------------------+-----------+
+7 rows in set (0.0013 sec)
+ MySQL  localhost:33060+ ssl  school_management  SQL > select * from employee where salary>= 54000 and salary <= 90000;
++--------+----------------+------------+--------------------+----------+-----+--------+------------+--------------------+-----------+
+| emp_id | emp_name       | department | job_title          | salary   | age | gender | hire_date  | email              | city      |
++--------+----------------+------------+--------------------+----------+-----+--------+------------+--------------------+-----------+
+|      1 | Amit Sharma    | IT         | Software Engineer  | 60000.00 |  25 | Male   | 2021-06-15 | amit@company.com   | Delhi     |
+|      4 | Priya Patel    | IT         | Backend Developer  | 70000.00 |  27 | Female | 2022-09-05 | priya@company.com  | Ahmedabad |
+|      5 | Suresh Kumar   | Sales      | Manager            | 65000.00 |  35 | Male   | 2018-11-12 | suresh@company.com | Chennai   |
+|      6 | Anjali Mehta   | Marketing  | Marketing Lead     | 58000.00 |  29 | Female | 2021-07-18 | anjali@company.com | Banglore  |
+|      7 | Vikas Jain     | IT         | Frontend Developer | 55000.00 |  26 | Male   | 2023-02-01 | vikas@company.com  | Jaipur    |
+|      8 | Kavita Rao     | Finance    | Financial Analyst  | 62000.00 |  32 | Female | 2019-08-25 | kavita@company.com | Hyderabad |
+|      9 | Rohit Malhotra | Operations | Operations Manager | 68000.00 |  38 | Male   | 2017-05-30 | rohit@company.com  | Gurgaon   |
++--------+----------------+------------+--------------------+----------+-----+--------+------------+--------------------+-----------+
+7 rows in set (0.0013 sec)
+ MySQL  localhost:33060+ ssl  school_management  SQL > select * from employee where department='IT' OR department='HR';
++--------+-------------+------------+--------------------+----------+-----+--------+------------+-------------------+-----------+
+| emp_id | emp_name    | department | job_title          | salary   | age | gender | hire_date  | email             | city      |
++--------+-------------+------------+--------------------+----------+-----+--------+------------+-------------------+-----------+
+|      1 | Amit Sharma | IT         | Software Engineer  | 60000.00 |  25 | Male   | 2021-06-15 | amit@company.com  | Delhi     |
+|      2 | Neha Verma  | HR         | HR Executive       | 45000.00 |  28 | Female | 2020-03-10 | neha@company.com  | Mumbai    |
+|      4 | Priya Patel | IT         | Backend Developer  | 70000.00 |  27 | Female | 2022-09-05 | priya@company.com | Ahmedabad |
+|      7 | Vikas Jain  | IT         | Frontend Developer | 55000.00 |  26 | Male   | 2023-02-01 | vikas@company.com | Jaipur    |
+|     10 | Sneha Iyer  | HR         | Recruiter          | 48000.00 |  24 | Female | 2023-01-10 | sneha@company.com | Kochi     |
++--------+-------------+------------+--------------------+----------+-----+--------+------------+-------------------+-----------+
+5 rows in set (0.0014 sec)
+ MySQL  localhost:33060+ ssl  school_management  SQL > select * from employee where department in('IT','HR');
++--------+-------------+------------+--------------------+----------+-----+--------+------------+-------------------+-----------+
+| emp_id | emp_name    | department | job_title          | salary   | age | gender | hire_date  | email             | city      |
++--------+-------------+------------+--------------------+----------+-----+--------+------------+-------------------+-----------+
+|      1 | Amit Sharma | IT         | Software Engineer  | 60000.00 |  25 | Male   | 2021-06-15 | amit@company.com  | Delhi     |
+|      2 | Neha Verma  | HR         | HR Executive       | 45000.00 |  28 | Female | 2020-03-10 | neha@company.com  | Mumbai    |
+|      4 | Priya Patel | IT         | Backend Developer  | 70000.00 |  27 | Female | 2022-09-05 | priya@company.com | Ahmedabad |
+|      7 | Vikas Jain  | IT         | Frontend Developer | 55000.00 |  26 | Male   | 2023-02-01 | vikas@company.com | Jaipur    |
+|     10 | Sneha Iyer  | HR         | Recruiter          | 48000.00 |  24 | Female | 2023-01-10 | sneha@company.com | Kochi     |
++--------+-------------+------------+--------------------+----------+-----+--------+------------+-------------------+-----------+
+5 rows in set (0.0012 sec)
+ MySQL  localhost:33060+ ssl  school_management  SQL > select * from employee where department in('IT','HR','Frontend Developer');
++--------+-------------+------------+--------------------+----------+-----+--------+------------+-------------------+-----------+
+| emp_id | emp_name    | department | job_title          | salary   | age | gender | hire_date  | email             | city      |
++--------+-------------+------------+--------------------+----------+-----+--------+------------+-------------------+-----------+
+|      1 | Amit Sharma | IT         | Software Engineer  | 60000.00 |  25 | Male   | 2021-06-15 | amit@company.com  | Delhi     |
+|      2 | Neha Verma  | HR         | HR Executive       | 45000.00 |  28 | Female | 2020-03-10 | neha@company.com  | Mumbai    |
+|      4 | Priya Patel | IT         | Backend Developer  | 70000.00 |  27 | Female | 2022-09-05 | priya@company.com | Ahmedabad |
+|      7 | Vikas Jain  | IT         | Frontend Developer | 55000.00 |  26 | Male   | 2023-02-01 | vikas@company.com | Jaipur    |
+|     10 | Sneha Iyer  | HR         | Recruiter          | 48000.00 |  24 | Female | 2023-01-10 | sneha@company.com | Kochi     |
++--------+-------------+------------+--------------------+----------+-----+--------+------------+-------------------+-----------+
+5 rows in set (0.0011 sec)
+ MySQL  localhost:33060+ ssl  school_management  SQL > select * from employee where department not in('IT','HR','Operations');
++--------+--------------+------------+-------------------+----------+-----+--------+------------+--------------------+-----------+
+| emp_id | emp_name     | department | job_title         | salary   | age | gender | hire_date  | email              | city      |
++--------+--------------+------------+-------------------+----------+-----+--------+------------+--------------------+-----------+
+|      3 | Rahul Singh  | Finance    | Accountant        | 50000.00 |  30 | Male   | 2019-01-20 | rahul@company.com  | Pune      |
+|      5 | Suresh Kumar | Sales      | Manager           | 65000.00 |  35 | Male   | 2018-11-12 | suresh@company.com | Chennai   |
+|      6 | Anjali Mehta | Marketing  | Marketing Lead    | 58000.00 |  29 | Female | 2021-07-18 | anjali@company.com | Banglore  |
+|      8 | Kavita Rao   | Finance    | Financial Analyst | 62000.00 |  32 | Female | 2019-08-25 | kavita@company.com | Hyderabad |
++--------+--------------+------------+-------------------+----------+-----+--------+------------+--------------------+-----------+
+4 rows in set (0.0011 sec)
+ MySQL  localhost:33060+ ssl  school_management  SQL > select * from employee where emp_name like ('%a') ;
++--------+----------------+------------+--------------------+----------+-----+--------+------------+--------------------+----------+
+| emp_id | emp_name       | department | job_title          | salary   | age | gender | hire_date  | email              | city     |
++--------+----------------+------------+--------------------+----------+-----+--------+------------+--------------------+----------+
+|      1 | Amit Sharma    | IT         | Software Engineer  | 60000.00 |  25 | Male   | 2021-06-15 | amit@company.com   | Delhi    |
+|      2 | Neha Verma     | HR         | HR Executive       | 45000.00 |  28 | Female | 2020-03-10 | neha@company.com   | Mumbai   |
+|      6 | Anjali Mehta   | Marketing  | Marketing Lead     | 58000.00 |  29 | Female | 2021-07-18 | anjali@company.com | Banglore |
+|      9 | Rohit Malhotra | Operations | Operations Manager | 68000.00 |  38 | Male   | 2017-05-30 | rohit@company.com  | Gurgaon  |
++--------+----------------+------------+--------------------+----------+-----+--------+------------+--------------------+----------+
+4 rows in set (0.0015 sec)
+ MySQL  localhost:33060+ ssl  school_management  SQL > select * from employee where emp_name like ('a%') ;
++--------+--------------+------------+-------------------+----------+-----+--------+------------+--------------------+----------+
+| emp_id | emp_name     | department | job_title         | salary   | age | gender | hire_date  | email              | city     |
++--------+--------------+------------+-------------------+----------+-----+--------+------------+--------------------+----------+
+|      1 | Amit Sharma  | IT         | Software Engineer | 60000.00 |  25 | Male   | 2021-06-15 | amit@company.com   | Delhi    |
+|      6 | Anjali Mehta | Marketing  | Marketing Lead    | 58000.00 |  29 | Female | 2021-07-18 | anjali@company.com | Banglore |
++--------+--------------+------------+-------------------+----------+-----+--------+------------+--------------------+----------+
+2 rows in set (0.0013 sec)
+ MySQL  localhost:33060+ ssl  school_management  SQL > select * from employee where emp_name like ('%a%') ;
++--------+----------------+------------+--------------------+----------+-----+--------+------------+--------------------+-----------+
+| emp_id | emp_name       | department | job_title          | salary   | age | gender | hire_date  | email              | city      |
++--------+----------------+------------+--------------------+----------+-----+--------+------------+--------------------+-----------+
+|      1 | Amit Sharma    | IT         | Software Engineer  | 60000.00 |  25 | Male   | 2021-06-15 | amit@company.com   | Delhi     |
+|      2 | Neha Verma     | HR         | HR Executive       | 45000.00 |  28 | Female | 2020-03-10 | neha@company.com   | Mumbai    |
+|      3 | Rahul Singh    | Finance    | Accountant         | 50000.00 |  30 | Male   | 2019-01-20 | rahul@company.com  | Pune      |
+|      4 | Priya Patel    | IT         | Backend Developer  | 70000.00 |  27 | Female | 2022-09-05 | priya@company.com  | Ahmedabad |
+|      5 | Suresh Kumar   | Sales      | Manager            | 65000.00 |  35 | Male   | 2018-11-12 | suresh@company.com | Chennai   |
+|      6 | Anjali Mehta   | Marketing  | Marketing Lead     | 58000.00 |  29 | Female | 2021-07-18 | anjali@company.com | Banglore  |
+|      7 | Vikas Jain     | IT         | Frontend Developer | 55000.00 |  26 | Male   | 2023-02-01 | vikas@company.com  | Jaipur    |
+|      8 | Kavita Rao     | Finance    | Financial Analyst  | 62000.00 |  32 | Female | 2019-08-25 | kavita@company.com | Hyderabad |
+|      9 | Rohit Malhotra | Operations | Operations Manager | 68000.00 |  38 | Male   | 2017-05-30 | rohit@company.com  | Gurgaon   |
+|     10 | Sneha Iyer     | HR         | Recruiter          | 48000.00 |  24 | Female | 2023-01-10 | sneha@company.com  | Kochi     |
++--------+----------------+------------+--------------------+----------+-----+--------+------------+--------------------+-----------+
+10 rows in set (0.0013 sec)
+ MySQL  localhost:33060+ ssl  school_management  SQL > select * from employee where emp_name like ('_a%') ;
++--------+-------------+------------+-------------------+----------+-----+--------+------------+--------------------+-----------+
+| emp_id | emp_name    | department | job_title         | salary   | age | gender | hire_date  | email              | city      |
++--------+-------------+------------+-------------------+----------+-----+--------+------------+--------------------+-----------+
+|      3 | Rahul Singh | Finance    | Accountant        | 50000.00 |  30 | Male   | 2019-01-20 | rahul@company.com  | Pune      |
+|      8 | Kavita Rao  | Finance    | Financial Analyst | 62000.00 |  32 | Female | 2019-08-25 | kavita@company.com | Hyderabad |
++--------+-------------+------------+-------------------+----------+-----+--------+------------+--------------------+-----------+
+2 rows in set (0.0012 sec)
+ MySQL  localhost:33060+ ssl  school_management  SQL > select * from employee where emp_name like ('%a_') ;
++--------+--------------+------------+-------------------+----------+-----+--------+------------+--------------------+-----------+
+| emp_id | emp_name     | department | job_title         | salary   | age | gender | hire_date  | email              | city      |
++--------+--------------+------------+-------------------+----------+-----+--------+------------+--------------------+-----------+
+|      5 | Suresh Kumar | Sales      | Manager           | 65000.00 |  35 | Male   | 2018-11-12 | suresh@company.com | Chennai   |
+|      8 | Kavita Rao   | Finance    | Financial Analyst | 62000.00 |  32 | Female | 2019-08-25 | kavita@company.com | Hyderabad |
++--------+--------------+------------+-------------------+----------+-----+--------+------------+--------------------+-----------+
+2 rows in set (0.0012 sec)
+ MySQL  localhost:33060+ ssl  school_management  SQL > select * from employee where emp_name like ('___________') ;
++--------+-------------+------------+-------------------+----------+-----+--------+------------+-------------------+-----------+
+| emp_id | emp_name    | department | job_title         | salary   | age | gender | hire_date  | email             | city      |
++--------+-------------+------------+-------------------+----------+-----+--------+------------+-------------------+-----------+
+|      1 | Amit Sharma | IT         | Software Engineer | 60000.00 |  25 | Male   | 2021-06-15 | amit@company.com  | Delhi     |
+|      3 | Rahul Singh | Finance    | Accountant        | 50000.00 |  30 | Male   | 2019-01-20 | rahul@company.com | Pune      |
+|      4 | Priya Patel | IT         | Backend Developer | 70000.00 |  27 | Female | 2022-09-05 | priya@company.com | Ahmedabad |
++--------+-------------+------------+-------------------+----------+-----+--------+------------+-------------------+-----------+
+3 rows in set (0.0013 sec)
+ MySQL  localhost:33060+ ssl  school_management  SQL > select * from employee where emp_name like ('__________') ;
++--------+------------+------------+--------------------+----------+-----+--------+------------+--------------------+-----------+
+| emp_id | emp_name   | department | job_title          | salary   | age | gender | hire_date  | email              | city      |
++--------+------------+------------+--------------------+----------+-----+--------+------------+--------------------+-----------+
+|      2 | Neha Verma | HR         | HR Executive       | 45000.00 |  28 | Female | 2020-03-10 | neha@company.com   | Mumbai    |
+|      7 | Vikas Jain | IT         | Frontend Developer | 55000.00 |  26 | Male   | 2023-02-01 | vikas@company.com  | Jaipur    |
+|      8 | Kavita Rao | Finance    | Financial Analyst  | 62000.00 |  32 | Female | 2019-08-25 | kavita@company.com | Hyderabad |
+|     10 | Sneha Iyer | HR         | Recruiter          | 48000.00 |  24 | Female | 2023-01-10 | sneha@company.com  | Kochi     |
++--------+------------+------------+--------------------+----------+-----+--------+------------+--------------------+-----------+
+4 rows in set (0.0013 sec)
+ MySQL  localhost:33060+ ssl  school_management  SQL > select * from employee order by salary desc;
++--------+----------------+------------+--------------------+----------+-----+--------+------------+--------------------+-----------+
+| emp_id | emp_name       | department | job_title          | salary   | age | gender | hire_date  | email              | city      |
++--------+----------------+------------+--------------------+----------+-----+--------+------------+--------------------+-----------+
+|      4 | Priya Patel    | IT         | Backend Developer  | 70000.00 |  27 | Female | 2022-09-05 | priya@company.com  | Ahmedabad |
+|      9 | Rohit Malhotra | Operations | Operations Manager | 68000.00 |  38 | Male   | 2017-05-30 | rohit@company.com  | Gurgaon   |
+|      5 | Suresh Kumar   | Sales      | Manager            | 65000.00 |  35 | Male   | 2018-11-12 | suresh@company.com | Chennai   |
+|      8 | Kavita Rao     | Finance    | Financial Analyst  | 62000.00 |  32 | Female | 2019-08-25 | kavita@company.com | Hyderabad |
+|      1 | Amit Sharma    | IT         | Software Engineer  | 60000.00 |  25 | Male   | 2021-06-15 | amit@company.com   | Delhi     |
+|      6 | Anjali Mehta   | Marketing  | Marketing Lead     | 58000.00 |  29 | Female | 2021-07-18 | anjali@company.com | Banglore  |
+|      7 | Vikas Jain     | IT         | Frontend Developer | 55000.00 |  26 | Male   | 2023-02-01 | vikas@company.com  | Jaipur    |
+|      3 | Rahul Singh    | Finance    | Accountant         | 50000.00 |  30 | Male   | 2019-01-20 | rahul@company.com  | Pune      |
+|     10 | Sneha Iyer     | HR         | Recruiter          | 48000.00 |  24 | Female | 2023-01-10 | sneha@company.com  | Kochi     |
+|      2 | Neha Verma     | HR         | HR Executive       | 45000.00 |  28 | Female | 2020-03-10 | neha@company.com   | Mumbai    |
++--------+----------------+------------+--------------------+----------+-----+--------+------------+--------------------+-----------+
+10 rows in set (0.0013 sec)
+ MySQL  localhost:33060+ ssl  school_management  SQL > select * from employee order by salary asc;
++--------+----------------+------------+--------------------+----------+-----+--------+------------+--------------------+-----------+
+| emp_id | emp_name       | department | job_title          | salary   | age | gender | hire_date  | email              | city      |
++--------+----------------+------------+--------------------+----------+-----+--------+------------+--------------------+-----------+
+|      2 | Neha Verma     | HR         | HR Executive       | 45000.00 |  28 | Female | 2020-03-10 | neha@company.com   | Mumbai    |
+|     10 | Sneha Iyer     | HR         | Recruiter          | 48000.00 |  24 | Female | 2023-01-10 | sneha@company.com  | Kochi     |
+|      3 | Rahul Singh    | Finance    | Accountant         | 50000.00 |  30 | Male   | 2019-01-20 | rahul@company.com  | Pune      |
+|      7 | Vikas Jain     | IT         | Frontend Developer | 55000.00 |  26 | Male   | 2023-02-01 | vikas@company.com  | Jaipur    |
+|      6 | Anjali Mehta   | Marketing  | Marketing Lead     | 58000.00 |  29 | Female | 2021-07-18 | anjali@company.com | Banglore  |
+|      1 | Amit Sharma    | IT         | Software Engineer  | 60000.00 |  25 | Male   | 2021-06-15 | amit@company.com   | Delhi     |
+|      8 | Kavita Rao     | Finance    | Financial Analyst  | 62000.00 |  32 | Female | 2019-08-25 | kavita@company.com | Hyderabad |
+|      5 | Suresh Kumar   | Sales      | Manager            | 65000.00 |  35 | Male   | 2018-11-12 | suresh@company.com | Chennai   |
+|      9 | Rohit Malhotra | Operations | Operations Manager | 68000.00 |  38 | Male   | 2017-05-30 | rohit@company.com  | Gurgaon   |
+|      4 | Priya Patel    | IT         | Backend Developer  | 70000.00 |  27 | Female | 2022-09-05 | priya@company.com  | Ahmedabad |
++--------+----------------+------------+--------------------+----------+-----+--------+------------+--------------------+-----------+
+10 rows in set (0.0014 sec)
+ MySQL  localhost:33060+ ssl  school_management  SQL > select * from employee order by emp_name asc;
++--------+----------------+------------+--------------------+----------+-----+--------+------------+--------------------+-----------+
+| emp_id | emp_name       | department | job_title          | salary   | age | gender | hire_date  | email              | city      |
++--------+----------------+------------+--------------------+----------+-----+--------+------------+--------------------+-----------+
+|      1 | Amit Sharma    | IT         | Software Engineer  | 60000.00 |  25 | Male   | 2021-06-15 | amit@company.com   | Delhi     |
+|      6 | Anjali Mehta   | Marketing  | Marketing Lead     | 58000.00 |  29 | Female | 2021-07-18 | anjali@company.com | Banglore  |
+|      8 | Kavita Rao     | Finance    | Financial Analyst  | 62000.00 |  32 | Female | 2019-08-25 | kavita@company.com | Hyderabad |
+|      2 | Neha Verma     | HR         | HR Executive       | 45000.00 |  28 | Female | 2020-03-10 | neha@company.com   | Mumbai    |
+|      4 | Priya Patel    | IT         | Backend Developer  | 70000.00 |  27 | Female | 2022-09-05 | priya@company.com  | Ahmedabad |
+|      3 | Rahul Singh    | Finance    | Accountant         | 50000.00 |  30 | Male   | 2019-01-20 | rahul@company.com  | Pune      |
+|      9 | Rohit Malhotra | Operations | Operations Manager | 68000.00 |  38 | Male   | 2017-05-30 | rohit@company.com  | Gurgaon   |
+|     10 | Sneha Iyer     | HR         | Recruiter          | 48000.00 |  24 | Female | 2023-01-10 | sneha@company.com  | Kochi     |
+|      5 | Suresh Kumar   | Sales      | Manager            | 65000.00 |  35 | Male   | 2018-11-12 | suresh@company.com | Chennai   |
+|      7 | Vikas Jain     | IT         | Frontend Developer | 55000.00 |  26 | Male   | 2023-02-01 | vikas@company.com  | Jaipur    |
++--------+----------------+------------+--------------------+----------+-----+--------+------------+--------------------+-----------+
+10 rows in set (0.0204 sec)
+ MySQL  localhost:33060+ ssl  school_management  SQL > select * from employee order by emp_name desc;
++--------+----------------+------------+--------------------+----------+-----+--------+------------+--------------------+-----------+
+| emp_id | emp_name       | department | job_title          | salary   | age | gender | hire_date  | email              | city      |
++--------+----------------+------------+--------------------+----------+-----+--------+------------+--------------------+-----------+
+|      7 | Vikas Jain     | IT         | Frontend Developer | 55000.00 |  26 | Male   | 2023-02-01 | vikas@company.com  | Jaipur    |
+|      5 | Suresh Kumar   | Sales      | Manager            | 65000.00 |  35 | Male   | 2018-11-12 | suresh@company.com | Chennai   |
+|     10 | Sneha Iyer     | HR         | Recruiter          | 48000.00 |  24 | Female | 2023-01-10 | sneha@company.com  | Kochi     |
+|      9 | Rohit Malhotra | Operations | Operations Manager | 68000.00 |  38 | Male   | 2017-05-30 | rohit@company.com  | Gurgaon   |
+|      3 | Rahul Singh    | Finance    | Accountant         | 50000.00 |  30 | Male   | 2019-01-20 | rahul@company.com  | Pune      |
+|      4 | Priya Patel    | IT         | Backend Developer  | 70000.00 |  27 | Female | 2022-09-05 | priya@company.com  | Ahmedabad |
+|      2 | Neha Verma     | HR         | HR Executive       | 45000.00 |  28 | Female | 2020-03-10 | neha@company.com   | Mumbai    |
+|      8 | Kavita Rao     | Finance    | Financial Analyst  | 62000.00 |  32 | Female | 2019-08-25 | kavita@company.com | Hyderabad |
+|      6 | Anjali Mehta   | Marketing  | Marketing Lead     | 58000.00 |  29 | Female | 2021-07-18 | anjali@company.com | Banglore  |
+|      1 | Amit Sharma    | IT         | Software Engineer  | 60000.00 |  25 | Male   | 2021-06-15 | amit@company.com   | Delhi     |
++--------+----------------+------------+--------------------+----------+-----+--------+------------+--------------------+-----------+
+10 rows in set (0.0014 sec)
+ MySQL  localhost:33060+ ssl  school_management  SQL > select * from employee order by gender desc;
++--------+----------------+------------+--------------------+----------+-----+--------+------------+--------------------+-----------+
+| emp_id | emp_name       | department | job_title          | salary   | age | gender | hire_date  | email              | city      |
++--------+----------------+------------+--------------------+----------+-----+--------+------------+--------------------+-----------+
+|      1 | Amit Sharma    | IT         | Software Engineer  | 60000.00 |  25 | Male   | 2021-06-15 | amit@company.com   | Delhi     |
+|      3 | Rahul Singh    | Finance    | Accountant         | 50000.00 |  30 | Male   | 2019-01-20 | rahul@company.com  | Pune      |
+|      5 | Suresh Kumar   | Sales      | Manager            | 65000.00 |  35 | Male   | 2018-11-12 | suresh@company.com | Chennai   |
+|      7 | Vikas Jain     | IT         | Frontend Developer | 55000.00 |  26 | Male   | 2023-02-01 | vikas@company.com  | Jaipur    |
+|      9 | Rohit Malhotra | Operations | Operations Manager | 68000.00 |  38 | Male   | 2017-05-30 | rohit@company.com  | Gurgaon   |
+|      2 | Neha Verma     | HR         | HR Executive       | 45000.00 |  28 | Female | 2020-03-10 | neha@company.com   | Mumbai    |
+|      4 | Priya Patel    | IT         | Backend Developer  | 70000.00 |  27 | Female | 2022-09-05 | priya@company.com  | Ahmedabad |
+|      6 | Anjali Mehta   | Marketing  | Marketing Lead     | 58000.00 |  29 | Female | 2021-07-18 | anjali@company.com | Banglore  |
+|      8 | Kavita Rao     | Finance    | Financial Analyst  | 62000.00 |  32 | Female | 2019-08-25 | kavita@company.com | Hyderabad |
+|     10 | Sneha Iyer     | HR         | Recruiter          | 48000.00 |  24 | Female | 2023-01-10 | sneha@company.com  | Kochi     |
++--------+----------------+------------+--------------------+----------+-----+--------+------------+--------------------+-----------+
+10 rows in set (0.0017 sec)
+ MySQL  localhost:33060+ ssl  school_management  SQL > select * from employee order by salary desc;
++--------+----------------+------------+--------------------+----------+-----+--------+------------+--------------------+-----------+
+| emp_id | emp_name       | department | job_title          | salary   | age | gender | hire_date  | email              | city      |
++--------+----------------+------------+--------------------+----------+-----+--------+------------+--------------------+-----------+
+|      4 | Priya Patel    | IT         | Backend Developer  | 70000.00 |  27 | Female | 2022-09-05 | priya@company.com  | Ahmedabad |
+|      9 | Rohit Malhotra | Operations | Operations Manager | 68000.00 |  38 | Male   | 2017-05-30 | rohit@company.com  | Gurgaon   |
+|      5 | Suresh Kumar   | Sales      | Manager            | 65000.00 |  35 | Male   | 2018-11-12 | suresh@company.com | Chennai   |
+|      8 | Kavita Rao     | Finance    | Financial Analyst  | 62000.00 |  32 | Female | 2019-08-25 | kavita@company.com | Hyderabad |
+|      1 | Amit Sharma    | IT         | Software Engineer  | 60000.00 |  25 | Male   | 2021-06-15 | amit@company.com   | Delhi     |
+|      6 | Anjali Mehta   | Marketing  | Marketing Lead     | 58000.00 |  29 | Female | 2021-07-18 | anjali@company.com | Banglore  |
+|      7 | Vikas Jain     | IT         | Frontend Developer | 55000.00 |  26 | Male   | 2023-02-01 | vikas@company.com  | Jaipur    |
+|      3 | Rahul Singh    | Finance    | Accountant         | 50000.00 |  30 | Male   | 2019-01-20 | rahul@company.com  | Pune      |
+|     10 | Sneha Iyer     | HR         | Recruiter          | 48000.00 |  24 | Female | 2023-01-10 | sneha@company.com  | Kochi     |
+|      2 | Neha Verma     | HR         | HR Executive       | 45000.00 |  28 | Female | 2020-03-10 | neha@company.com   | Mumbai    |
++--------+----------------+------------+--------------------+----------+-----+--------+------------+--------------------+-----------+
+10 rows in set (0.0013 sec)
+ MySQL  localhost:33060+ ssl  school_management  SQL > select * from employee order by salary desc limit 5 ;
++--------+----------------+------------+--------------------+----------+-----+--------+------------+--------------------+-----------+
+| emp_id | emp_name       | department | job_title          | salary   | age | gender | hire_date  | email              | city      |
++--------+----------------+------------+--------------------+----------+-----+--------+------------+--------------------+-----------+
+|      4 | Priya Patel    | IT         | Backend Developer  | 70000.00 |  27 | Female | 2022-09-05 | priya@company.com  | Ahmedabad |
+|      9 | Rohit Malhotra | Operations | Operations Manager | 68000.00 |  38 | Male   | 2017-05-30 | rohit@company.com  | Gurgaon   |
+|      5 | Suresh Kumar   | Sales      | Manager            | 65000.00 |  35 | Male   | 2018-11-12 | suresh@company.com | Chennai   |
+|      8 | Kavita Rao     | Finance    | Financial Analyst  | 62000.00 |  32 | Female | 2019-08-25 | kavita@company.com | Hyderabad |
+|      1 | Amit Sharma    | IT         | Software Engineer  | 60000.00 |  25 | Male   | 2021-06-15 | amit@company.com   | Delhi     |
++--------+----------------+------------+--------------------+----------+-----+--------+------------+--------------------+-----------+
+5 rows in set (0.0014 sec)
+ MySQL  localhost:33060+ ssl  school_management  SQL > select * from employee order by salary desc limit 5 offset 2;
++--------+--------------+------------+--------------------+----------+-----+--------+------------+--------------------+-----------+
+| emp_id | emp_name     | department | job_title          | salary   | age | gender | hire_date  | email              | city      |
++--------+--------------+------------+--------------------+----------+-----+--------+------------+--------------------+-----------+
+|      5 | Suresh Kumar | Sales      | Manager            | 65000.00 |  35 | Male   | 2018-11-12 | suresh@company.com | Chennai   |
+|      8 | Kavita Rao   | Finance    | Financial Analyst  | 62000.00 |  32 | Female | 2019-08-25 | kavita@company.com | Hyderabad |
+|      1 | Amit Sharma  | IT         | Software Engineer  | 60000.00 |  25 | Male   | 2021-06-15 | amit@company.com   | Delhi     |
+|      6 | Anjali Mehta | Marketing  | Marketing Lead     | 58000.00 |  29 | Female | 2021-07-18 | anjali@company.com | Banglore  |
+|      7 | Vikas Jain   | IT         | Frontend Developer | 55000.00 |  26 | Male   | 2023-02-01 | vikas@company.com  | Jaipur    |
++--------+--------------+------------+--------------------+----------+-----+--------+------------+--------------------+-----------+
+5 rows in set (0.0016 sec)
+ MySQL  localhost:33060+ ssl  school_management  SQL > select * from employee order by salary desc limit 1 offset 1;
++--------+----------------+------------+--------------------+----------+-----+--------+------------+-------------------+---------+
+| emp_id | emp_name       | department | job_title          | salary   | age | gender | hire_date  | email             | city    |
++--------+----------------+------------+--------------------+----------+-----+--------+------------+-------------------+---------+
+|      9 | Rohit Malhotra | Operations | Operations Manager | 68000.00 |  38 | Male   | 2017-05-30 | rohit@company.com | Gurgaon |
++--------+----------------+------------+---------------                                                             ---+---------+
+ MySQL  localhost:33060+ ssl  school_management  SQL > select * from employee order by salary desc limit 1 offset 1;
+ MySQL  localhost:33060+ ssl  school_management  SQL > select * from employee order by salary desc limit 1 offset 1;
+ MySQL  localhost:33060+ ssl  school_management  SQL > select * from employee order by salary desc limit 1 offset 3;
++--------+------------+------------+-------------------+----------+-----+--------+------------+--------------------+-----------+
+| emp_id | emp_name   | department | job_title         | salary   | age | gender | hire_date  | email              | city      |
++--------+------------+------------+-------------------+----------+-----+--------+------------+--------------------+-----------+
+|      8 | Kavita Rao | Finance    | Financial Analyst | 62000.00 |  32 | Female | 2019-08-25 | kavita@company.com | Hyderabad |
++--------+------------+------------+-------------------+----------+-----+--------+------------+--------------------+-----------+
+1 row in set (0.0012 sec)
+ MySQL  localhost:33060+ ssl  school_management  SQL > select * from employee order by salary desc limit 1 offset 6;
++--------+------------+------------+--------------------+----------+-----+--------+------------+-------------------+--------+
+| emp_id | emp_name   | department | job_title          | salary   | age | gender | hire_date  | email             | city   |
++--------+------------+------------+--------------------+----------+-----+--------+------------+-------------------+--------+
+|      7 | Vikas Jain | IT         | Frontend Developer | 55000.00 |  26 | Male   | 2023-02-01 | vikas@company.com | Jaipur |
++--------+------------+------------+--------------------+----------+-----+--------+------------+-------------------+--------+
+1 row in set (0.0014 sec)
+ MySQL  localhost:33060+ ssl  school_management  SQL > select * from employee order by salary desc limit 1 ;
++--------+-------------+------------+-------------------+----------+-----+--------+------------+-------------------+-----------+
+| emp_id | emp_name    | department | job_title         | salary   | age | gender | hire_date  | email             | city      |
++--------+-------------+------------+-------------------+----------+-----+--------+------------+-------------------+-----------+
+|      4 | Priya Patel | IT         | Backend Developer | 70000.00 |  27 | Female | 2022-09-05 | priya@company.com | Ahmedabad |
++--------+-------------+------------+-------------------+----------+-----+--------+------------+-------------------+-----------+
+1 row in set (0.0009 sec)
+ MySQL  localhost:33060+ ssl  school_management  SQL > select distinct department from employee;
++------------+
+| department |
++------------+
+| IT         |
+| HR         |
+| Finance    |
+| Sales      |
+| Marketing  |
+| Operations |
++------------+
+6 rows in set (0.0012 sec)
+ MySQL  localhost:33060+ ssl  school_management  SQL > select department,count(department) as members from employee group by department;
++------------+---------+
+| department | members |
++------------+---------+
+| IT         |       3 |
+| HR         |       2 |
+| Finance    |       2 |
+| Sales      |       1 |
+| Marketing  |       1 |
+| Operations |       1 |
++------------+---------+
+6 rows in set (0.0014 sec)
+ MySQL  localhost:33060+ ssl  school_management  SQL > select department,count(department) as members from employee group by department having members=2;
++------------+---------+
+| department | members |
++------------+---------+
+| HR         |       2 |
+| Finance    |       2 |
++------------+---------+
+2 rows in set (0.0014 sec)
+ MySQL  localhost:33060+ ssl  school_management  SQL >
